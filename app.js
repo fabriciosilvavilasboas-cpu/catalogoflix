@@ -59,7 +59,7 @@ const catalogo = [
     titulo: "Viland Saga",
     tipo: "Anime",
     ano: "2019",
-    capa: "capas/vilange-saga.jpg",
+    capa: "capas/vsa.jpg",
     sinopse: "Movido pelo desejo de vingança pela morte do pai, um jovem guerreiro se une ao bando de mercenários responsável pela tragédia em plena era dos vikings.",
     banner: "banner/vs.jpg",
     trailer: "f8JrZ7Q_p-8"
@@ -140,7 +140,7 @@ const catalogo = [
     titulo: "Rick and Morty",
     tipo: "Série",
     ano: "2013",
-    capa: "capas/RM.jpg",
+    capa: "capas/rm.jpg",
     sinopse: "Um cientista genial, cínico e imprudente arrasta seu neto ansioso em aventuras bizarras e perigosas por dimensões paralelas e planetas alienígenas.",
     banner: "banner/RM.jpg",
     trailer: "LqCbsg_rMME"
@@ -268,6 +268,8 @@ let destaqueAtual = 0;
 let intervaloBanner;
 
 function atualizarBanner(item) {
+  if (!item) return;
+
   const imagemFundo = item.banner || item.capa;
   heroBanner.style.backgroundImage = `url("${imagemFundo}")`;
 
@@ -284,10 +286,12 @@ function atualizarBanner(item) {
 
 function iniciarCarrosselBanner() {
   clearInterval(intervaloBanner);
+  if (!Array.isArray(catalogo) || catalogo.length === 0) return;
+
   intervaloBanner = setInterval(() => {
     destaqueAtual = (destaqueAtual + 1) % catalogo.length;
     atualizarBanner(catalogo[destaqueAtual]);
-  }, 6000); // troca a cada 6 segundos
+  }, 6000);
 }
 
 function mostrarCatalogo(lista) {
@@ -373,9 +377,6 @@ filterButtons.forEach((botao) => {
 
 searchInput.addEventListener("input", aplicarFiltros);
 
-searchInput.addEventListener("input", aplicarFiltros);
-
-// 👇 COLE TODO ESTE BLOCO AQUI
 // Modal de Detalhes + Trailer integrado (estilo Netflix)
 const detailModal = document.getElementById("detail-modal");
 const detailMedia = document.getElementById("detail-media");
@@ -447,13 +448,12 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// 👇 DEIXE O MODO TESTE POR ÚLTIMO DE TUDO
+// Modo Teste (pula login direto para o catálogo)
 loginScreen.classList.add("hidden");
 catalogScreen.classList.remove("hidden");
 mostrarCatalogo(catalogo);
 atualizarBanner(catalogo[0]);
 iniciarCarrosselBanner();
-
 
 // // MODO TESTE: pula o login
 // loginScreen.classList.add("hidden");
