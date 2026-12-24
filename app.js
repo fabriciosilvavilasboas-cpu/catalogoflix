@@ -281,7 +281,6 @@ function atualizarBanner(item) {
     item.sinopse || "Clique em qualquer título do catálogo para destacá-lo aqui.";
 
   trailerAtualId = item.trailer || "";
-  heroTrailerBtn.classList.toggle("hidden", !trailerAtualId);
 }
 
 function iniciarCarrosselBanner() {
