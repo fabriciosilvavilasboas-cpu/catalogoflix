@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix — Vitrine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <h1>Netflix</h1>
+      <p>Entre para ver o catálogo</p>
+      <input id="email" type="email" placeholder="E-mail" required />
+      <input id="password" type="password" placeholder="Senha" required />
+      <button type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <main id="catalog-screen" class="catalog-screen hidden">
+<header class="topbar">
+      <h2>NETFLIX: Fabrício Perfeito</h2>
+      <nav class="filter-bar" aria-label="Filtros por categoria">
+        <button type="button" class="filter-btn active" data-type="Todos">Todos</button>
+        <button type="button" class="filter-btn" data-type="Série">Série</button>
+        <button type="button" class="filter-btn" data-type="Filme">Filme</button>
+        <button type="button" class="filter-btn" data-type="Anime">Anime</button>
+      </nav>
+      <input id="search-input" type="search" placeholder="Buscar título..." />
+    </header>
+    <section id="hero-banner" class="hero-banner">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span id="hero-type" class="hero-type">Destaque</span>
+        <h1 id="hero-title">One Piece</h1>
+        <p id="hero-sinopse">Em busca do maior tesouro do mundo, Monkey D. Luffy navega pelos mares com sua tripulação para se tornar o Rei dos Piratas.</p>
+      </div>
+    </section>
+    <section id="grid" class="catalog-grid"></section>
+  </main>
+
+  <!-- Modal estilo Netflix (Detalhes + Trailer integrado) -->
+  <div id="detail-modal" class="detail-modal hidden" aria-hidden="true">
+    <div class="detail-card">
+      <button id="close-detail" class="close-detail" type="button" aria-label="Fechar">✕</button>
+
+      <div id="detail-media" class="detail-media">
+        <!-- Vídeo entra aqui quando clicar em Trailer -->
+        <iframe
+          id="detail-frame"
+          class="detail-frame hidden"
+          title="Trailer"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+
+        <!-- Gradiente e informações por cima do banner / vídeo -->
+        <div class="detail-gradient"></div>
+
+        <div id="detail-overlay-info" class="detail-overlay-info">
+          <span id="detail-type" class="detail-type"></span>
+          <h2 id="detail-title" class="detail-title"></h2>
+          <p id="detail-sinopse" class="detail-sinopse"></p>
+
+          <div class="detail-play-wrap">
+            <button id="detail-trailer-btn" class="detail-play-btn" type="button" aria-label="Assistir trailer" title="Assistir trailer">
+              ▶
+            </button>
+            <span class="detail-play-label">Trailer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
