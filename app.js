@@ -1,6 +1,5 @@
-const loginScreen = document.getElementById("login-screen");
+
 const catalogScreen = document.getElementById("catalog-screen");
-const loginForm = document.getElementById("login-form");
 const grid = document.getElementById("grid");
 const searchInput = document.getElementById("search-input");
 
@@ -319,30 +318,7 @@ function mostrarCatalogo(lista) {
   });
 }
 
-const SENHA_CORRETA = "operfeito";
 
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("password").value;
-
-  if (!email) {
-    alert("Digite um e-mail.");
-    return;
-  }
-
-  if (senha !== SENHA_CORRETA) {
-    alert("Senha incorreta.");
-    return;
-  }
-
-  loginScreen.classList.add("hidden");
-  catalogScreen.classList.remove("hidden");
-  mostrarCatalogo(catalogo);
-  atualizarBanner(catalogo[0]);
-  iniciarCarrosselBanner();
-});
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 let tipoSelecionado = "Todos";
@@ -447,16 +423,4 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Modo Teste (pula login direto para o catálogo)
-loginScreen.classList.add("hidden");
-catalogScreen.classList.remove("hidden");
-mostrarCatalogo(catalogo);
-atualizarBanner(catalogo[0]);
-iniciarCarrosselBanner();
 
-// // MODO TESTE: pula o login
-// loginScreen.classList.add("hidden");
-// catalogScreen.classList.remove("hidden");
-// mostrarCatalogo(catalogo);
-// atualizarBanner(catalogo[0]);
-// iniciarCarrosselBanner();
