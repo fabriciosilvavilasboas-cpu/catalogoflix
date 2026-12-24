@@ -424,3 +424,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 
+// Inicialização do catálogo
+mostrarCatalogo(catalogo);
+atualizarBanner(catalogo[destaqueAtual]);
+iniciarCarrosselBanner();
